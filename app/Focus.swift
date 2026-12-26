@@ -245,7 +245,8 @@ enum Focus {
             var acts: CFArray?; AXUIElementCopyActionNames(e, &acts)
             let sel = (attr(e, kAXSelectedAttribute) as? Bool) == true ? " SEL" : ""
             let press = (acts as? [String])?.contains(kAXPressAction) == true ? " [press]" : ""
-            out += String(repeating: " ", count: d) + (str(attr(e, kAXRoleAttribute)) ?? "?") + " " + t.joined(separator: " | ") + sel + press + "\n"
+            let indent = String(repeating: " ", count: d), role = str(attr(e, kAXRoleAttribute)) ?? "?"
+            out += "\(indent)\(role) \(t.joined(separator: " | "))\(sel)\(press)\n"
             for k in (attr(e, kAXChildrenAttribute) as? [AXUIElement]) ?? [] { walk(k, d + 1) }
         }
         for w in (attr(ax, kAXWindowsAttribute) as? [AXUIElement]) ?? [] { walk(w, 0) }
