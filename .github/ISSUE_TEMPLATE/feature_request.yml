@@ -1,0 +1,16 @@
+name: Feature or new agent
+description: Suggest an idea, or support for another agent or app
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like?
+      description: What you're trying to do and what AgentDeck could do to help. For a new agent (Codex, Cursor, Gemini CLI…), say how it reports status if you know.
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Helping out
+      options:
+        - label: I'd like to work on this myself

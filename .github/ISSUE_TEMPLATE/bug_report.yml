@@ -1,0 +1,37 @@
+name: Bug report
+description: Something on the deck or in the app isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time! The more of this you fill in, the faster it gets fixed.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots or a photo of the deck help a lot.
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options: [Stream Deck keys, Claude Code, Grok Bot, Flock, Usage tiles, Menu-bar app / setup, Install or update, Other]
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: AgentDeck (shown in the menu bar ▦ menu), macOS, and Node.js (`node -v`)
+      placeholder: AgentDeck 0.2.0, macOS 15.2, Node 22.11
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: Stream Deck model
+      placeholder: Stream Deck MK.2 (15 keys)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Daemon log
+      description: The last lines of `~/.agentdeck/com.agentdeck.daemon.log`. Check it for anything private before you paste.
+      render: text

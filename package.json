@@ -1,0 +1,43 @@
+{
+  "name": "agentdeck",
+  "version": "0.1.0",
+  "description": "Your AI agents, live on an Elgato Stream Deck: see which are working, which need you, and which are done.",
+  "keywords": [
+    "stream-deck",
+    "elgato",
+    "claude-code",
+    "claude",
+    "grok",
+    "ai-agents",
+    "macos",
+    "menu-bar"
+  ],
+  "homepage": "https://github.com/ispykenny/agentdeck#readme",
+  "bugs": {
+    "url": "https://github.com/ispykenny/agentdeck/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ispykenny/agentdeck.git"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/daemon.mjs",
+    "build": "./app/build.sh",
+    "preview": "PREVIEW=docs/keys.png node src/daemon.mjs",
+    "check": "for f in src/*.mjs; do node --check \"$f\" || exit 1; done && shellcheck -s sh install.sh uninstall.sh hook.sh statusline.sh app/build.sh"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.4",
+    "@elgato-stream-deck/node": "^7.9.0",
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "darwin"
+  ]
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/ispykenny/agentdeck/discussions
+    about: Ask how to do something, or share your setup.
+  - name: Security issue
+    url: https://github.com/ispykenny/agentdeck/security/advisories/new
+    about: Report a vulnerability privately. Please don't open a public issue.
